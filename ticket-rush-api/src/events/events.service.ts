@@ -13,22 +13,8 @@ export class EventsService {
     @Inject('REDIS_CLIENT') private readonly redis: Redis,
   ) {}
 
-  async createSeedEvent() {
-    return this.prisma.event.create({
-      data: {
-        name: 'Taylor Swift Show',
-        date: new Date(),
-        seats: {
-          createMany: {
-            data: [
-              { row: 'A', number: 1, price: 10000 },
-              { row: 'A', number: 2, price: 10000 },
-              { row: 'A', number: 3, price: 10000 },
-            ],
-          },
-        },
-      },
-    });
+  async findAll() {
+    return this.prisma.event.findMany();
   }
 
   async reserveSeat({ seatId, userId }: ReserveEventDto) {

@@ -13,6 +13,14 @@ datasource db {
   provider = "postgresql"
 }
 
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  role      Role     @default(USER)
+  createdAt DateTime @default(now())
+  password  String
+}
+
 model Event {
   id        String   @id @default(uuid())
   name      String
@@ -56,4 +64,9 @@ enum SeatStatus {
   AVAILABLE
   HELD
   SOLD
+}
+
+enum Role {
+  USER
+  ADMIN
 }

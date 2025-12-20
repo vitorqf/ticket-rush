@@ -1,4 +1,5 @@
-import { Body, Controller, Post } from '@nestjs/common';
+import { Body, Controller, Get, Post } from '@nestjs/common';
+import { ApiBearerAuth } from '@nestjs/swagger';
 import { ReserveEventDto } from './dto/reserve-event';
 import { EventsService } from './events.service';
 
@@ -6,13 +7,15 @@ import { EventsService } from './events.service';
 export class EventsController {
   constructor(private readonly eventsService: EventsService) {}
 
-  @Post('/seed')
-  async seedEvent() {
-    return await this.eventsService.createSeedEvent();
-  }
-
+  @ApiBearerAuth()
   @Post('/reserve')
   async reserveEvent(@Body() reserveEventDto: ReserveEventDto) {
     return await this.eventsService.reserveSeat(reserveEventDto);
+  }
+
+  @ApiBearerAuth()
+  @Get()
+  async findAll() {
+    return await this.eventsService.findAll();
   }
 }
